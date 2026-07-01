@@ -7,3 +7,14 @@ int invalidSizeInputError()
          << "  ./huffman <compress|decompress> <input_file> <output_file>" << endl;
     return 1;
 }
+
+bool invalidCommandError(string command)
+{
+  if (command == "compress" or command == "decompress") return false;
+  else 
+  {
+    cout << "command '" << command << "' not found!" << endl
+         << "use 'compress' or 'decompress' command." << endl;
+    return true;
+  }
+}
