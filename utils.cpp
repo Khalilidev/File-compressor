@@ -51,7 +51,17 @@ bool invalidInputFileError(string path)
   if (!file.good())
   {
     cout << "Error: Input file not found." << endl;
+    file.close();
     return true;
   }
+  file.close();
   return false;
+}
+
+void countChars(int* number_of_chars, int SIZE, string path)
+{
+  fstream file(path, ios::binary);
+  char temp;
+  while (file.get(temp)) number_of_chars[(unsigned char)temp]++;
+  file.close();
 }

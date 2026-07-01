@@ -13,6 +13,8 @@ int main(int size, char* args[])
   {
     if (invalidOutputNameError(output)) return 0;
     if (invalidInputFileError(input)) return 0;
+    int number_of_chars[SIZE] = {0};
+    countChars(number_of_chars, SIZE, input);
   }
   else 
   {
