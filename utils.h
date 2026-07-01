@@ -2,4 +2,6 @@
 using namespace std;
 
 bool invalidSizeInputError(int size);
-bool invalidCommandError(std::string command);
+bool invalidCommandError(string command);
+bool invalidOutputNameError(string output);
+bool invalidInputNameError(string input);

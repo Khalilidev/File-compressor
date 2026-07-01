@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 using namespace std;
 bool invalidSizeInputError(int size)
 {
@@ -21,4 +22,24 @@ bool invalidCommandError(string command)
          << "use 'compress' or 'decompress' command." << endl;
     return true;
   }
+}
+
+bool invalidOutputNameError(string output)
+{
+    if (output.size() < 5 || output.substr(output.size() - 5) != ".huff")
+    {
+        cout << "Error: Output file must have the '.huff' extension." << endl;
+        return true;
+    }
+    return false;
+}
+
+bool invalidInputNameError(string input)
+{
+    if (input.size() < 5 || input.substr(input.size() - 5) != ".huff")
+    {
+        cout << "Error: input file must have the '.huff' extension." << endl;
+        return true;
+    }
+    return false;
 }
