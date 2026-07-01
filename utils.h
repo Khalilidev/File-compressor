@@ -7,3 +7,4 @@ bool invalidOutputNameError(string output);
 bool invalidInputNameError(string input);
 bool invalidInputFileError(string path);
 void countChars(int* number_of_chars, string path);
+void printCharactersTable(int* number_of_chars, int SIZE);

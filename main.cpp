@@ -15,6 +15,7 @@ int main(int size, char* args[])
     if (invalidInputFileError(input)) return 0;
     int number_of_chars[SIZE] = {0};
     countChars(number_of_chars, input);
+    printCharactersTable(number_of_chars, SIZE);
   }
   else 
   {
