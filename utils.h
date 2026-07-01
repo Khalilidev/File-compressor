@@ -1,5 +1,5 @@
 #pragma once
 using namespace std;
 
-int invalidSizeInputError();
+bool invalidSizeInputError(int size);
 bool invalidCommandError(std::string command);

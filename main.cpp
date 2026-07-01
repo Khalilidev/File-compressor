@@ -3,8 +3,8 @@
 using namespace std;
 int main(int size, char* args[])
 {
-  if (size != 4) return invalidSizeInputError();
+  if (invalidSizeInputError(size)) return 0;
   string command = args[1];
-  if (invalidCommandError(args[1])) return 0;
+  if (invalidCommandError(command)) return 0;
   return 0;
 }

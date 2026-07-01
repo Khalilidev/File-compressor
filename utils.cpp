@@ -1,11 +1,15 @@
 #include <iostream>
 using namespace std;
-int invalidSizeInputError()
+bool invalidSizeInputError(int size)
 {
-    cout << "Error: Invalid number of arguments." << endl
-         << "Usage:" << endl
-         << "  ./huffman <compress|decompress> <input_file> <output_file>" << endl;
-    return 1;
+    if (size != 4)
+    {
+      cout << "Error: Invalid number of arguments." << endl
+           << "Usage:" << endl
+           << "  ./huffman <compress|decompress> <input_file> <output_file>" << endl;
+      return true;
+    }
+    return false;
 }
 
 bool invalidCommandError(string command)
