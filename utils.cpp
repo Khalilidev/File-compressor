@@ -58,7 +58,7 @@ bool invalidInputFileError(string path)
   return false;
 }
 
-void countChars(int* number_of_chars, int SIZE, string path)
+void countChars(int* number_of_chars, string path)
 {
   fstream file(path, ios::binary);
   char temp;
