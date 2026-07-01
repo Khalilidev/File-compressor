@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <fstream>
 using namespace std;
 bool invalidSizeInputError(int size)
 {
@@ -42,4 +43,15 @@ bool invalidInputNameError(string input)
         return true;
     }
     return false;
+}
+
+bool invalidInputFileError(string path)
+{
+  fstream file(path);
+  if (!file.good())
+  {
+    cout << "Error: Input file not found." << endl;
+    return true;
+  }
+  return false;
 }

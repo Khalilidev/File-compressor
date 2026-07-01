@@ -1,5 +1,6 @@
 #include <iostream>
 #include "utils.h"
+#define SIZE 256
 using namespace std;
 int main(int size, char* args[])
 {
@@ -11,7 +12,7 @@ int main(int size, char* args[])
   if (command == "compress")
   {
     if (invalidOutputNameError(output)) return 0;
-    cout << "compressing ... " << endl;
+    if (invalidInputFileError(input)) return 0;
   }
   else 
   {
