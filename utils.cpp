@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <iomanip>
 using namespace std;
 bool invalidSizeInputError(int size)
 {
@@ -60,8 +61,25 @@ bool invalidInputFileError(string path)
 
 void countChars(int* number_of_chars, string path)
 {
-  fstream file(path, ios::binary);
+  ifstream file(path, ios::binary);
   char temp;
   while (file.get(temp)) number_of_chars[(unsigned char)temp]++;
   file.close();
+}
+
+void printCharactersTable(int* number_of_chars, int SIZE)
+{
+  cout << "ASCII | Character | Frequency" << endl
+       << "--------------------------------" << endl;
+  for (int i = 0;i < SIZE;i++)
+  {
+    if (number_of_chars[i] == 0) continue;
+    
+    cout << setw(5) << i << " | ";
+    if (i == '\n') cout << setw(9) << "\\n";
+    else if (i == '\t') cout << setw(9) << "\\t";
+    else if (i == ' ') cout << setw(9) << "[space]";
+    else cout << setw(9) << (char)i;
+    cout << " | " << number_of_chars[i] << endl;
+  }
 }
