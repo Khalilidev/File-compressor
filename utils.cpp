@@ -61,7 +61,7 @@ bool invalidInputFileError(string path)
 
 void countChars(int* number_of_chars, string path)
 {
-  fstream file(path, ios::binary);
+  ifstream file(path, ios::binary);
   char temp;
   while (file.get(temp)) number_of_chars[(unsigned char)temp]++;
   file.close();
