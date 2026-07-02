@@ -1,5 +1,6 @@
 #include <iostream>
 #include "utils.h"
+#include "minheap.h"
 #define SIZE 256
 using namespace std;
 int main(int size, char* args[])
@@ -16,6 +17,7 @@ int main(int size, char* args[])
     int number_of_chars[SIZE] = {0};
     countChars(number_of_chars, input);
     printCharactersTable(number_of_chars, SIZE);
+    MinHeap heap(number_of_chars, SIZE);
   }
   else 
   {
