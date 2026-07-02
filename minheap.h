@@ -7,6 +7,8 @@ class MinHeap
         vector <Node*> heap;
         void createHeap(int* chars, int size);
         void push(Node* node);
+        Node* pop();
+        int getSize();
         Node* temp = new Node('0', 0);
     public:
         MinHeap(int* chars_info, int size)
@@ -21,8 +23,64 @@ class MinHeap
                     push(new_node);
                 }
             }
+            while (getSize() > 1)
+            {
+                Node* left = pop();
+                Node* right = pop();
+
+                Node* parent = new Node('*', left->freq + right->freq);
+                parent->left = left;
+                parent->right = right;
+                
+                push(parent);
+            }
+            Node* root = pop();
         }
 };
+Node* MinHeap::pop()
+{
+    if (heap[0]->freq == 0)
+        return nullptr;
+
+    Node* popped_node = heap[1];
+
+    if (heap[0]->freq == 1)
+    {
+        heap.pop_back();
+        heap[0]->freq = 0;
+        return popped_node;
+    }
+
+    heap[1] = heap[heap[0]->freq];
+    heap.pop_back();
+    heap[0]->freq--;
+
+    int smallest = 1;
+
+    while (true)
+    {
+        int left = 2 * smallest;
+        int right = 2 * smallest + 1;
+
+        if (left > heap[0]->freq) break;
+
+        int smallerChild = left;
+
+        if (right <= heap[0]->freq && heap[right]->freq < heap[left]->freq) smallerChild = right;
+
+        if (heap[smallest]->freq <= heap[smallerChild]->freq) break;
+
+        swap(heap[smallest], heap[smallerChild]);
+
+        smallest = smallerChild;
+    }
+
+    return popped_node;
+}
+int MinHeap::getSize()
+{
+    return heap[0]->freq;
+}
 void MinHeap::push(Node* node)
 {
     int i = ++heap[0]->freq;
