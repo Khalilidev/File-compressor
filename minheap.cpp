@@ -82,13 +82,11 @@ Node* MinHeap::pop()
 
     if (heap[0]->freq == 1)
     {
-        heap.pop_back();
         heap[0]->freq = 0;
         return popped_node;
     }
 
     heap[1] = heap[heap[0]->freq];
-    heap.pop_back();
     heap[0]->freq--;
 
     int smallest = 1;
