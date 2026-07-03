@@ -15,6 +15,7 @@ class MinHeap
         string huffmancodes[256];
         void printHuffmanCodes();
     public:
+        string* getHuffmanCodes();
         MinHeap(int* chars_info, int size)
         {
             createHeap(chars_info, size);
@@ -43,6 +44,10 @@ class MinHeap
             printHuffmanCodes();
         }
 };
+string* MinHeap::getHuffmanCodes()
+{
+    return &huffmancodes[0];
+}
 void MinHeap::printHuffmanCodes()
 {
     cout << endl << "Table of huffman code : " << endl
