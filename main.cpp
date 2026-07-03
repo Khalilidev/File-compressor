@@ -18,6 +18,8 @@ int main(int size, char* args[])
     countChars(number_of_chars, input);
     printCharactersTable(number_of_chars, SIZE);
     MinHeap heap(number_of_chars, SIZE);
+    string* codes = heap.getHuffmanCodes();
+    createCompressedData(codes, number_of_chars, input, output);
   }
   else 
   {
