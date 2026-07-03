@@ -1,5 +1,6 @@
 #include "node.h"
 #include <vector>
+#include <iomanip>
 using namespace std;
 class MinHeap
 {
@@ -10,6 +11,9 @@ class MinHeap
         Node* pop();
         int getSize();
         Node* temp = new Node('0', 0);
+        void generateCodes(Node* root, string path);
+        string huffmancodes[256];
+        void printHuffmanCodes();
     public:
         MinHeap(int* chars_info, int size)
         {
@@ -35,8 +39,41 @@ class MinHeap
                 push(parent);
             }
             Node* root = pop();
+            generateCodes(root, "");
+            printHuffmanCodes();
         }
 };
+void MinHeap::printHuffmanCodes()
+{
+    cout << endl << "Table of huffman code : " << endl
+         << "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~" << endl
+         << "ASCII | Character | Huffman code" << endl
+         << "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~" << endl;
+    for (int i = 0;i < 256;i++)
+    {
+        if (!huffmancodes[i].empty())
+        {
+            cout << setw(5) << i << " | ";
+            if (i == '\n') cout << setw(9) << "\\n";
+            else if (i == '\t') cout << setw(9) << "\\t";
+            else if (i == ' ') cout << setw(9) << "[space]";
+            else cout << setw(9) << (char)i;
+            cout << " | " << huffmancodes[i] << endl;
+        }
+    }
+}
+void MinHeap::generateCodes(Node* root, string path)
+{
+    if (root == nullptr) return;
+
+    if (root->right == nullptr && root->left == nullptr)
+    {
+        huffmancodes[(unsigned char)root->ch] = path;
+        return;
+    }
+    generateCodes(root->left, path + "0");
+    generateCodes(root->right, path + "1");
+}
 Node* MinHeap::pop()
 {
     if (heap[0]->freq == 0)
