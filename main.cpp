@@ -24,7 +24,7 @@ int main(int size, char* args[])
   else 
   {
     if (invalidInputNameError(input)) return 0;
-    cout << "decompressing ... " << endl;
+    decompressFile(input, output);
   }
   return 0;
 }

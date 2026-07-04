@@ -2,6 +2,8 @@
 #include <string>
 #include <fstream>
 #include <iomanip>
+#include "node.h"
+#include "minheap.h"
 using namespace std;
 bool invalidSizeInputError(int size)
 {
@@ -142,4 +144,90 @@ void createCompressedData(string* huffmanCodes, int* number_of_chars, string inp
   }
   in.close();
   out.close();
+  cout << "Compression completed successfully!" << endl;
+
+}
+
+void decompressFile(string input, string output)
+{
+    ifstream in(input, ios::binary);
+    ofstream out(output, ios::binary);
+
+    if (!in.is_open() || !out.is_open())
+    {
+        cout << "Error opening files for decompression." << endl;
+        return;
+    }
+
+    char countByte;
+    in.get(countByte);
+    int unique_chars = (unsigned char)countByte;
+    
+    if (unique_chars == 0) unique_chars = 256; 
+
+    int number_of_chars[256] = {0};
+    unsigned long long total_chars_in_file = 0;
+
+    union IntBytes
+    {
+        int value;
+        char bytes[4];
+    };
+
+    for (int i = 0; i < unique_chars; i++)
+    {
+        char ch;
+        in.get(ch);
+
+        IntBytes freq;
+        in.get(freq.bytes[0]);
+        in.get(freq.bytes[1]);
+        in.get(freq.bytes[2]);
+        in.get(freq.bytes[3]);
+
+        number_of_chars[(unsigned char)ch] = freq.value;
+        total_chars_in_file += freq.value;
+    }
+
+    MinHeap heap(number_of_chars, 256);
+    Node* root = heap.getRoot();
+    Node* current = root;
+
+    char bitBuffer;
+    unsigned long long decoded_chars = 0;
+
+    while (in.get(bitBuffer) && decoded_chars < total_chars_in_file)
+    {
+        for (int i = 7; i >= 0; i--)
+        {
+            int bit = (bitBuffer >> i) & 1;
+
+            if (current == nullptr)
+            {
+                current = root;
+                if (current == nullptr) break;
+            }
+
+            if (bit == 0)
+            {
+                if (current->left != nullptr) current = current->left;
+            }
+            else
+            {
+                if (current->right != nullptr) current = current->right;
+            }
+
+            if (current != nullptr && current->left == nullptr && current->right == nullptr)
+            {
+                out.put(current->ch);
+                decoded_chars++;
+                current = root;
+
+                if (decoded_chars == total_chars_in_file) break;
+            }
+        }
+    }
+    in.close();
+    out.close();
+    cout << "Decompression completed successfully!" << endl;
 }

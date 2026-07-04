@@ -16,7 +16,9 @@ class MinHeap
         void generateCodes(Node* root, std::string path);
         string huffmancodes[256];
         void printHuffmanCodes();
+        Node* rootNode;
     public:
         string* getHuffmanCodes();
         MinHeap(int* chars_info, int size);
+        Node* getRoot();
 };

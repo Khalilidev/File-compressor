@@ -30,8 +30,9 @@ MinHeap::MinHeap(int* chars_info, int size)
         
         push(parent);
     }
-    Node* root = pop();
-    generateCodes(root, "");
+    Node* root_node = pop();
+    this->rootNode = root_node;
+    generateCodes(root_node, "");
     printHuffmanCodes();
 }
 
@@ -110,6 +111,11 @@ Node* MinHeap::pop()
     }
 
     return popped_node;
+}
+
+Node* MinHeap::getRoot()
+{
+    return rootNode;
 }
 
 int MinHeap::getSize()
