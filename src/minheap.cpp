@@ -1,5 +1,5 @@
-#include "minheap.h"
-#include "node.h"
+#include "../include/minheap.h"
+#include "../include/node.h"
 #include <vector>
 #include <iomanip>
 #include <iostream>

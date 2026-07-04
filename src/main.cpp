@@ -1,8 +1,8 @@
 #include <iostream>
 #include <fstream>
 #include <ctime>
-#include "utils.h"
-#include "minheap.h"
+#include "../include/utils.h"
+#include "../include/minheap.h"
 #define SIZE 256
 
 using namespace std;

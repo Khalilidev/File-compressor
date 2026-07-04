@@ -2,8 +2,8 @@
 #include <string>
 #include <fstream>
 #include <iomanip>
-#include "node.h"
-#include "minheap.h"
+#include "../include/utils.h"
+#include "../include/minheap.h"
 using namespace std;
 bool invalidSizeInputError(int size)
 {
