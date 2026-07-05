@@ -26,6 +26,7 @@ int main(int size, char* args[])
     if (invalidOutputNameError(output)) return 0;
     if (invalidInputFileError(input)) return 0;
     
+    clock_t compress_start = clock();
     int number_of_chars[SIZE] = {0};
     countChars(number_of_chars, input);
     printCharactersTable(number_of_chars, SIZE);
@@ -35,7 +36,6 @@ int main(int size, char* args[])
     clock_t tree_end = clock();
     double tree_time = double(tree_end - tree_start) / CLOCKS_PER_SEC * 1000;
     
-    clock_t compress_start = clock();
     string* codes = heap.getHuffmanCodes();
     createCompressedData(codes, number_of_chars, input, output);
     clock_t compress_end = clock();
