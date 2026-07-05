@@ -17,14 +17,14 @@ g++ src/main.cpp src/utils.cpp src/minheap.cpp -I include -o huffman
 
 ### 2- در ادامه، با  استفاده از فایل اجرایی huffaman، می توانید عملیات های زیر را انجام دهید : 
 
-#### a) فشرده سازی فایل
+#### a) فشرده سازی فایل : 
 
 ```bash
 ./huffman compress <input_file> <output_file>
 ```
 تذکر : فایل خروجی حتما باید دارای پسوند .huff باشد.
 
-#### b) بازیابی فایل
+#### b) بازیابی فایل : 
 
 ```bash
 ./huffman decompress <input_file> <output_file>
@@ -33,12 +33,12 @@ g++ src/main.cpp src/utils.cpp src/minheap.cpp -I include -o huffman
 تذکر: فایل ورودی حتما باید دارای پسوند .huff باشد.
 
 
-## ساختار پروژه
+## ساختار پروژه : 
 
 ```bash
 File-compressor/
 ├── .gitignore
-├── data/
+├── data
 │   ├── decompressed_result_100KB.txt
 │   ├── decompressed_result_10KB.txt
 │   ├── decompressed_result_1MB.txt
@@ -52,13 +52,24 @@ File-compressor/
 │   ├── test_1MB.txt
 │   └── test_5MB.txt
 ├── huffman
-├── include/
+├── include
 │   ├── minheap.h
 │   ├── node.h
 │   └── utils.h
 ├── README.md
-└── src/
+├── report.pdf
+└── src
     ├── main.cpp
     ├── minheap.cpp
     └── utils.cpp
 ```
+
+## گزارش عملکرد : 
+می توانید با مطالعه فایل  report.pdf، یک دید کلی نسبت به عملکرد پروژه پیدا کنید. همچنین به برخی از سوالات کلیدی نیز پاسخ داده شده است.
+
+## درباره نویسنده : 
+
+این پروژه توسط علی اصغر خلیلی به عنوان پروژه درس ساختمان داده پیاده سازی شده است.
+
+### راه ارتباطی : 
+$t.me : @khalilidev$
