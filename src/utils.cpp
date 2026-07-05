@@ -144,8 +144,6 @@ void createCompressedData(string* huffmanCodes, int* number_of_chars, string inp
   }
   in.close();
   out.close();
-  cout << "Compression completed successfully!" << endl;
-
 }
 
 void decompressFile(string input, string output)
@@ -229,5 +227,4 @@ void decompressFile(string input, string output)
     }
     in.close();
     out.close();
-    cout << "Decompression completed successfully!" << endl;
 }

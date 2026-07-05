@@ -15,8 +15,6 @@ long getFileSize(string filename)
 
 int main(int size, char* args[])
 {
-  clock_t start_time = clock();
-
   if (invalidSizeInputError(size)) return 0;
   string command = args[1];
   if (invalidCommandError(command)) return 0;
@@ -32,10 +30,20 @@ int main(int size, char* args[])
     countChars(number_of_chars, input);
     printCharactersTable(number_of_chars, SIZE);
     
+    clock_t tree_start = clock();
     MinHeap heap(number_of_chars, SIZE);
+    clock_t tree_end = clock();
+    double tree_time = double(tree_end - tree_start) / CLOCKS_PER_SEC * 1000;
+    
+    clock_t compress_start = clock();
     string* codes = heap.getHuffmanCodes();
     createCompressedData(codes, number_of_chars, input, output);
-
+    clock_t compress_end = clock();
+    double compress_time = double(compress_end - compress_start) / CLOCKS_PER_SEC * 1000;
+    cout << "\nCompression completed successfully!" << endl;
+    cout << "\nHuffman Tree Construction Time: " << tree_time << " ms" << endl;
+    cout << "Compression Time: " << compress_time << " ms" << endl;
+    
     long originalSize = getFileSize(input);
     long compressedSize = getFileSize(output);
     double ratio = (double)originalSize / compressedSize;
@@ -46,13 +54,13 @@ int main(int size, char* args[])
   else 
   {
     if (invalidInputNameError(input)) return 0;
+    
+    clock_t decompress_start = clock();
     decompressFile(input, output);
+    clock_t decompress_end = clock();
+    double decompress_time = double(decompress_end - decompress_start) / CLOCKS_PER_SEC * 1000;
+    cout << "\nDecompression completed successfully!" << endl;
+    cout << "Decompression Time: " << decompress_time << " ms" << endl;
   }
-
-  clock_t end_time = clock();
-  
-  double total_time = double(end_time - start_time) / CLOCKS_PER_SEC * 1000;
-  
-  cout << "Total Execution Time: " << total_time << " ms\n" << endl;
   return 0;
 }
